@@ -19,8 +19,8 @@ const registerValidation = [
         .trim()
         .notEmpty()
         .withMessage('Password is required')
-        .isLength({ min: 8 })
-        .withMessage('The password must be 8 or more characters')
+        .isLength({ min: 7 })
+        .withMessage('The password must be 7 or more characters')
 ]
 
 const loginValidation = [
@@ -127,6 +127,21 @@ const requireLogin = async (req, res, next) => {
     }
     next()
 }
+const requireRole = (role) => {
+    return (req, res, next) => {
+        if (!req.session || !req.session.user) {
+            req.flash('error', 'You must be logged in to access this page.');
+            return res.redirect('/login');
+        }
+
+        if (req.session.user.role_name !== role) {
+            req.flash('error', 'You do not have permission to access this page.');
+            return res.redirect('/');
+        }
+
+        next();
+    }
+}
 
 const dashboard = async (req, res) => {
     const user = req.session.user;
@@ -135,4 +150,4 @@ const dashboard = async (req, res) => {
     res.render('dashboard', { title, user });
 }
 
-export { userRegistrationForm, processUserRegistrationForm, loginForm, processLoginForm, processLogout, registerValidation, loginValidation, requireLogin, dashboard };
+export { userRegistrationForm, processUserRegistrationForm, loginForm, processLoginForm, processLogout, registerValidation, loginValidation, requireLogin, dashboard, requireRole };

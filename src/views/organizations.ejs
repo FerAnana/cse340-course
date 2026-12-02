@@ -18,11 +18,14 @@
                         </span>
                     </div>
                 </li>
-            <% }); %>
+                <% }); %>
         </ul>
         <div class="page-action-footer">
-            <a class="btn-action-link" href="/new-organization">Add a new organization</a>
+            <% if (user && user.role_name==='admin' ) { %>
+                <a class="btn-action-link" href="/new-organization">Add a new organization</a>
+                <% } %>
         </div>
     </main>
     <%- include('partials/footer') %>
-</html>
+
+        </html>

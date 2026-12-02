@@ -31,15 +31,19 @@
             </div>
 
             <div class="project-action">
-                <a class="edit-categories-link" href="/assign-categories/<%= projectDetails.project_id %>">
-                    Edit Categories
-                </a>
-                <a class="btn-org-link" href="/organization/<%= projectDetails.organization_id %>">
-                    Hosted by <%= projectDetails.organization_name %>
-                </a>
-                <a class="edit-projects-link" href="/edit-project/<%= projectDetails.project_id %>">
-                    Edit Project
-                </a>
+                <% if (user && user.role_name==='admin' ) { %>
+                    <a class="edit-categories-link" href="/assign-categories/<%= projectDetails.project_id %>">
+                        Edit Categories
+                    </a>
+                    <% } %>
+                        <a class="btn-org-link" href="/organization/<%= projectDetails.organization_id %>">
+                            Hosted by <%= projectDetails.organization_name %>
+                        </a>
+                        <% if (user && user.role_name==='admin' ) { %>
+                            <a class="edit-projects-link" href="/edit-project/<%= projectDetails.project_id %>">
+                                Edit Project
+                            </a>
+                            <% } %>
             </div>
         </div>
     </main>
