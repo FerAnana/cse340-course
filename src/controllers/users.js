@@ -1,6 +1,6 @@
 import { body, validationResult } from 'express-validator';
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser } from '../models/users.js';
+import { createUser, authenticateUser, findAllUsers } from '../models/users.js';
 
 const registerValidation = [
     body('name')
@@ -143,6 +143,13 @@ const requireRole = (role) => {
     }
 }
 
+const usersPage = async (req, res) => {
+    const title = 'Users';
+    const users = await findAllUsers();
+
+    res.render('users', { title, users });
+}
+
 const dashboard = async (req, res) => {
     const user = req.session.user;
     const title = 'Your profile';
@@ -150,4 +157,4 @@ const dashboard = async (req, res) => {
     res.render('dashboard', { title, user });
 }
 
-export { userRegistrationForm, processUserRegistrationForm, loginForm, processLoginForm, processLogout, registerValidation, loginValidation, requireLogin, dashboard, requireRole };
+export { userRegistrationForm, processUserRegistrationForm, loginForm, processLoginForm, processLogout, registerValidation, loginValidation, requireLogin, dashboard, requireRole, usersPage };
