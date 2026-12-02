@@ -5,14 +5,14 @@
     --primary-color: #0f172a;
     --secondary-color: #0284c7;
     --accent-color: #f97316;
-    --bg-color: #f0f9ff;
+    --bg-color: #e2e8f0;
     --card-bg: #ffffff;
     --text-main: #0f172a;
     --text-muted: #475569;
     --nav-link: #334155;
     --footer-bg: #0f172a;
     --footer-text: #cbd5e1;
-    --border-color: #e2e8f0;
+    --border-color: #cbd5e1;
 }
 
 /* --- CSS Reset & Body Setup --- */
@@ -1098,6 +1098,105 @@ main {
 
                 strong {
                     color: var(--primary-color);
+                }
+            }
+        }
+
+        .dashboard-actions {
+            margin-top: 1.5rem;
+            text-align: center;
+
+            .btn-dashboard-link {
+                display: inline-block;
+                padding: 0.75rem 1.5rem;
+                background-color: var(--secondary-color);
+                color: #ffffff;
+                text-decoration: none;
+                border-radius: 6px;
+                font-weight: 600;
+                transition: background-color 0.2s ease, transform 0.2s ease;
+
+                &:hover {
+                    background-color: var(--accent-color);
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+
+    /* ============================================================= */
+    /* 15. USERS LIST PAGE STYLES (users.ejs)                        */
+    /* ============================================================= */
+    &.users-main {
+        .section-intro {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin: 0.5rem auto 1.25rem auto;
+            max-width: 650px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-bg);
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+
+            thead {
+                background-color: #f1f5f9;
+                border-bottom: 1px solid var(--border-color);
+
+                th {
+                    padding: 0.85rem 1rem;
+                    font-weight: 600;
+                    color: var(--primary-color);
+                    white-space: nowrap;
+                }
+            }
+
+            tbody {
+                tr {
+                    border-bottom: 1px solid var(--border-color);
+                    transition: background-color 0.15s ease;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    &:nth-child(3n + 1) {
+                        background-color: var(--card-bg);
+                    }
+
+                    &:nth-child(3n + 2) {
+                        background-color: #f8fafc;
+                    }
+
+                    &:nth-child(3n) {
+                        background-color: #f1f5f9;
+                    }
+
+                    &:hover {
+                        background-color: #e2e8f0;
+                    }
+
+                    td {
+                        padding: 0.85rem 1rem;
+                        color: var(--text-main);
+                        vertical-align: middle;
+                    }
+
+                    td:last-child {
+                        color: var(--text-muted);
+                        font-weight: 500;
+                    }
                 }
             }
         }
