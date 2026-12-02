@@ -127,6 +127,7 @@ const requireLogin = async (req, res, next) => {
     }
     next()
 }
+
 const requireRole = (role) => {
     return (req, res, next) => {
         if (!req.session || !req.session.user) {
