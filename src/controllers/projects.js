@@ -149,4 +149,4 @@ const processEditProjectForm = async (req, res) => {
     res.redirect(`/project/${projectId}`);
 }
 
-export { projectsPage, projectDetailsPage, newProjectForm, processNewProjectForm, projectValidation, editProjectForm, processEditProjectForm };
+export { projectsPage, projectDetailsPage, newProjectForm, processNewProjectForm, projectValidation, editProjectForm, processEditProjectForm, assignUserToProjectController, removeUserFromProjectController };
