@@ -315,3 +315,18 @@ password_hash VARCHAR(255) NOT NULL,
 role_id INTEGER REFERENCES roles(role_id),
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE user_project_id (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_user_project_id PRIMARY KEY (user_id, project_id),
+    CONSTRAINT fk_upi_user FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_upi_project FOREIGN KEY (project_id)
+        REFERENCES projects(project_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX idx_upi_project_id ON user_project_id(project_id);
