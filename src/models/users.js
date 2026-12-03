@@ -41,6 +41,27 @@ const findUserByEmail = async (email) => {
     return result.rows[0];
 }
 
+const assignUserToProject = async (userId, projectId) => {
+    const query = `
+        INSERT INTO user_projects (user_id, project_id)
+        VALUES ($1, $2)
+        ON CONFLICT (user_id, project_id) DO NOTHING
+        RETURNING *
+    `;
+    const result = await db.query(query, [userId, projectId]);
+    return result.rows[0] ?? null;
+};
+
+const removeUserFromProject = async (userId, projectId) => {
+    const query = `
+        DELETE FROM user_projects
+        WHERE user_id = $1 AND project_id = $2
+        RETURNING *
+    `;
+    const result = await db.query(query, [userId, projectId]);
+    return result.rows[0] ?? null;
+};
+
 const findAllUsers = async () => {
     const query = `
     SELECT u.user_id, u.name, u.email, r.role_name
@@ -74,4 +95,4 @@ const authenticateUser = async (email, password) => {
     return user;
 }
 
-export { createUser, authenticateUser, findAllUsers };
+export { createUser, authenticateUser, findAllUsers, assignUserToProject, removeUserFromProject };

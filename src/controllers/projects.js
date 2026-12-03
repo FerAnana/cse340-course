@@ -2,6 +2,7 @@ import { getUpcomingProjects, getProjectDetails, createProject, updateProject } 
 import { getAllCategoriesOfAProject } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organization.js';
 import { body, validationResult } from 'express-validator';
+import { assignUserToProject, removeUserFromProject } from '../models/users.js';
 
 const projectValidation = [
     body('organizationId')
@@ -52,6 +53,36 @@ const projectDetailsPage = async (req, res) => {
     const title = 'Project Details';
     res.render('project', { title, projectDetails, categories });
 }
+
+const assignUserToProjectController = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        const result = await assignUserToProject(userId, projectId);
+        if (result) {
+            req.flash('success', 'You have been assigned to the project successfully.');
+        }
+    } catch (error) {
+        console.error('Error assigning user to project:', error);
+        req.flash('error', 'An error occurred while assigning the user to the project.');
+    }
+};
+
+const removeUserFromProjectController = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        const result = await removeUserFromProject(userId, projectId);
+        if (result) {
+            req.flash('success', 'You have been removed from the project successfully.');
+        }
+    } catch (error) {
+        console.error('Error removing user from project:', error);
+        req.flash('error', 'An error occurred while removing the user from the project.');
+    }
+};
 
 const newProjectForm = async (req, res) => {
     const organizations = await getAllOrganizations();
