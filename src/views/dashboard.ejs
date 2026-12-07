@@ -1,23 +1,47 @@
 <%- include('partials/header') %>
-<main class="dashboard-main">
-    <h1 class="page-title">
-        <%= title %>
-    </h1>
-    <h2 class="section-subtitle">Your Dashboard</h2>
+    <main class="dashboard-main">
+        <h1 class="page-title">
+            <%= title %>
+        </h1>
+        <h2 class="section-subtitle">Your Dashboard</h2>
 
-    <div class="dashboard-card card-item">
-        <p class="dashboard-detail">
-            <strong>Name:</strong> <%= user.name %>
-        </p>
-        <p class="dashboard-detail">
-            <strong>Username:</strong> <%= user.email %>
-        </p>
-    </div>
-
-    <% if (user && user.role_name === 'admin') { %>
-        <div class="dashboard-actions">
-            <a class="btn-dashboard-link" href="/users">Users list</a>
+        <div class="dashboard-card card-item">
+            <p class="dashboard-detail">
+                <strong>Name:</strong>
+                <%= user.name %>
+            </p>
+            <p class="dashboard-detail">
+                <strong>Username:</strong>
+                <%= user.email %>
+            </p>
         </div>
-    <% } %>
-</main>
-<%- include('partials/footer') %>
+
+        <div class="projects-section">
+            <h2 class="section-subtitle">Your Projects</h2>
+            <% if (projects && projects.length> 0) { %>
+                <ul class="project-list">
+                    <% projects.forEach(project=> { %>
+                        <li class="project-item">
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+
+                            <form action="/project/<%= project.project_id %>/unvolunteer" method="POST"
+                                class="inline-form">
+                                <button type="submit" class="btn-remove">Leave Project</button>
+                            </form>
+                        </li>
+                        <% }); %>
+                </ul>
+                <% } else { %>
+                    <p>You are not assigned to any projects.</p>
+                    <% } %>
+        </div>
+
+        <% if (user && user.role_name==='admin' ) { %>
+            <div class="dashboard-actions">
+                <a class="btn-dashboard-link" href="/users">Users list</a>
+            </div>
+            <% } %>
+    </main>
+    <%- include('partials/footer') %>

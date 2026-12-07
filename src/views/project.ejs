@@ -16,6 +16,11 @@
                 <span class="meta-location"><strong>Location:</strong>
                     <%= projectDetails.location %>
                 </span>
+                <% if (user) { %>
+                    <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST" class="inline-form">
+                        <button type="submit" class="btn-volunteer">Volunteer for Project</button>
+                    </form>
+                <% } %>
             </div>
 
             <!-- Categories Horizontal Flex List -->

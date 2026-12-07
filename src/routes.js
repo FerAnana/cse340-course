@@ -3,7 +3,7 @@ import express from 'express';
 import { indexPage } from './controllers/index.js';
 import { categoriesPage, categoryDetailsPage, assignCategoriesForm, processAssignCategoriesForm, newCategoryForm, processNewCategoryForm, editCategoryForm, categoryValidation, processEditCategoryForm } from './controllers/categories.js';
 import { newOrganizationForm, organizationsPage, processNewOrganizationForm, organizationDetailsPage, organizationValidation, editOrganizationForm, processEditOrganizationForm } from './controllers/organizations.js';
-import { projectsPage, projectDetailsPage, processNewProjectForm, newProjectForm, projectValidation, editProjectForm, processEditProjectForm } from './controllers/projects.js';
+import { projectsPage, projectDetailsPage, processNewProjectForm, newProjectForm, projectValidation, editProjectForm, processEditProjectForm, assignUserToProjectController, removeUserFromProjectController } from './controllers/projects.js';
 import { userRegistrationForm, processUserRegistrationForm, loginForm, processLoginForm, processLogout, loginValidation, registerValidation, requireLogin, dashboard, requireRole, usersPage } from './controllers/users.js';
 import { errorsPage } from './controllers/errors.js';
 
@@ -26,6 +26,7 @@ router.get('/new-project', requireRole('admin'), newProjectForm);
 router.post('/new-project', requireRole('admin'),projectValidation, processNewProjectForm);
 router.get('/edit-project/:id', requireRole('admin'), editProjectForm);
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
+router.post('/project/:id/volunteer', requireLogin, assignUserToProjectController);
 
 // Category routes
 router.get('/categories', categoriesPage);
@@ -48,6 +49,7 @@ router.get('/logout', processLogout);
 
 // Dashboard route
 router.get('/dashboard', requireLogin, dashboard);
+router.post('/project/:id/unvolunteer', requireLogin, removeUserFromProjectController);
 router.get('/users', requireRole('admin'), usersPage);
 
 // error-handling routes

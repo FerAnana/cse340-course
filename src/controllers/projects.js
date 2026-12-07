@@ -62,10 +62,12 @@ const assignUserToProjectController = async (req, res) => {
         const result = await assignUserToProject(userId, projectId);
         if (result) {
             req.flash('success', 'You have been assigned to the project successfully.');
+            return res.redirect(`/project/${projectId}`);
         }
     } catch (error) {
         console.error('Error assigning user to project:', error);
         req.flash('error', 'An error occurred while assigning the user to the project.');
+        return res.redirect(`/project/${projectId}`);
     }
 };
 
@@ -77,10 +79,12 @@ const removeUserFromProjectController = async (req, res) => {
         const result = await removeUserFromProject(userId, projectId);
         if (result) {
             req.flash('success', 'You have been removed from the project successfully.');
+            return res.redirect('/dashboard');
         }
     } catch (error) {
         console.error('Error removing user from project:', error);
         req.flash('error', 'An error occurred while removing the user from the project.');
+        return res.redirect('/dashboard');
     }
 };
 

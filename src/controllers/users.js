@@ -1,6 +1,6 @@
 import { body, validationResult } from 'express-validator';
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser, findAllUsers } from '../models/users.js';
+import { createUser, authenticateUser, findAllUsers, getProjectByUserId } from '../models/users.js';
 
 const registerValidation = [
     body('name')
@@ -152,10 +152,17 @@ const usersPage = async (req, res) => {
 }
 
 const dashboard = async (req, res) => {
-    const user = req.session.user;
-    const title = 'Your profile';
+    try {
+        const user = req.session.user;
+        const projects = await getProjectByUserId(user.user_id);
+        const title = 'Your profile';
 
-    res.render('dashboard', { title, user });
+        res.render('dashboard', { title, user, projects });
+    } catch (error) {
+        console.error('Error fetching dashboard data:', error);
+        req.flash('error', 'An error occurred while loading the dashboard.');
+        res.redirect('/');
+    }
 }
 
 export { userRegistrationForm, processUserRegistrationForm, loginForm, processLoginForm, processLogout, registerValidation, loginValidation, requireLogin, dashboard, requireRole, usersPage };
