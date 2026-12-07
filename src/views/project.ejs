@@ -17,10 +17,19 @@
                     <%= projectDetails.location %>
                 </span>
                 <% if (user) { %>
-                    <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST" class="inline-form">
-                        <button type="submit" class="btn-volunteer">Volunteer for Project</button>
-                    </form>
-                <% } %>
+                    <% if (isVolunteered) { %>
+                        <form action="/project/<%= projectDetails.project_id %>/unvolunteer" method="POST"
+                            class="inline-form">
+                            <input type="hidden" name="redirectTo" value="project">
+                            <button type="submit" class="btn-remove">Leave Project</button>
+                        </form>
+                        <% } else { %>
+                            <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST"
+                                class="inline-form">
+                                <button type="submit" class="btn-volunteer">Volunteer for Project</button>
+                            </form>
+                            <% } %>
+                                <% } %>
             </div>
 
             <!-- Categories Horizontal Flex List -->

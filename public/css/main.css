@@ -5,8 +5,8 @@
     --primary-color: #0f172a;
     --secondary-color: #0284c7;
     --accent-color: #f97316;
-    --bg-color: #e2e8f0;
-    --card-bg: #ffffff;
+    --bg-color: #f0f9ff;
+    --card-bg: #f1f5f9;
     --text-main: #0f172a;
     --text-muted: #475569;
     --nav-link: #334155;
@@ -486,12 +486,72 @@ main {
             .project-meta {
                 display: flex;
                 flex-wrap: wrap;
+                align-items: center;
                 gap: 1.5rem;
+                width: 100%;
                 font-size: 0.95rem;
                 color: var(--text-muted);
 
                 strong {
                     color: var(--primary-color);
+                }
+
+                .inline-form {
+                    margin-left: auto;
+                }
+
+                .btn-volunteer {
+                    padding: 0.45rem 1rem;
+                    background-color: var(--secondary-color);
+                    color: #ffffff;
+                    border: none;
+                    border-radius: 6px;
+                    font-family: inherit;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: background-color 0.2s ease, transform 0.2s ease;
+
+                    &:hover,
+                    &:focus {
+                        background-color: var(--accent-color);
+                        transform: translateY(-1px);
+                    }
+                }
+
+                .btn-remove {
+                    padding: 0.45rem 1rem;
+                    background-color: transparent;
+                    color: #dc2626;
+                    border: 1px solid #fca5a5;
+                    border-radius: 6px;
+                    font-family: inherit;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+                    &:hover,
+                    &:focus {
+                        background-color: #dc2626;
+                        color: #ffffff;
+                        border-color: #dc2626;
+                        transform: translateY(-1px);
+                    }
+                }
+
+                @media (max-width: 680px) {
+                    gap: 0.75rem 1.25rem;
+
+                    .inline-form {
+                        margin-left: 0;
+                        width: 100%;
+
+                        .btn-volunteer,
+                        .btn-remove {
+                            width: 100%;
+                        }
+                    }
                 }
             }
 
@@ -1087,7 +1147,10 @@ main {
             align-items: flex-start;
             gap: 0.75rem;
             padding: 1.5rem;
-            border-left-color: var(--accent-color);
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
             max-width: 600px;
             margin: 0 auto;
 
@@ -1102,8 +1165,86 @@ main {
             }
         }
 
+        .projects-section {
+            max-width: 600px;
+            margin: 2rem auto 0 auto;
+
+            .section-subtitle {
+                margin-bottom: 1rem;
+            }
+
+            > p {
+                text-align: center;
+                color: var(--text-muted);
+                font-size: 0.95rem;
+            }
+
+            .project-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+
+                .project-item {
+                    background-color: var(--bg-color);
+                    border: 1px solid var(--border-color);
+                    border-left: 4px solid var(--secondary-color);
+                    border-radius: 8px;
+                    padding: 0.85rem 1.25rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 0.75rem 1rem;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
+
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+                        border-left-color: var(--accent-color);
+                    }
+
+                    a {
+                        text-decoration: none;
+                        color: var(--primary-color);
+                        font-weight: 600;
+                        transition: color 0.2s ease;
+
+                        &:hover {
+                            color: var(--accent-color);
+                        }
+                    }
+
+                    .inline-form {
+                        margin: 0;
+
+                        .btn-remove {
+                            padding: 0.4rem 0.85rem;
+                            background-color: transparent;
+                            color: #dc2626;
+                            border: 1px solid #fca5a5;
+                            border-radius: 6px;
+                            font-family: inherit;
+                            font-size: 0.85rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+                            &:hover,
+                            &:focus {
+                                background-color: #dc2626;
+                                color: #ffffff;
+                                border-color: #dc2626;
+                                transform: translateY(-1px);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         .dashboard-actions {
-            margin-top: 1.5rem;
+            margin-top: 1.75rem;
             text-align: center;
 
             .btn-dashboard-link {
@@ -1151,7 +1292,7 @@ main {
             font-size: 0.95rem;
 
             thead {
-                background-color: #f1f5f9;
+                background-color: #e2e8f0;
                 border-bottom: 1px solid var(--border-color);
 
                 th {
@@ -1180,11 +1321,11 @@ main {
                     }
 
                     &:nth-child(3n) {
-                        background-color: #f1f5f9;
+                        background-color: #e2e8f0;
                     }
 
                     &:hover {
-                        background-color: #e2e8f0;
+                        background-color: #cbd5e1;
                     }
 
                     td {

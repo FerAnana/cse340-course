@@ -62,6 +62,16 @@ const removeUserFromProject = async (userId, projectId) => {
     return result.rows[0] ?? null;
 };
 
+const isUserAssignedToProject = async (userId, projectId) => {
+    const query = `
+        SELECT 1
+        FROM user_projects
+        WHERE user_id = $1 AND project_id = $2
+        LIMIT 1
+    `;
+    const result = await db.query(query, [userId, projectId]);
+    return result.rowCount > 0;
+};
 
 const getProjectByUserId = async (userId) => {
     const query = `
@@ -107,4 +117,4 @@ const authenticateUser = async (email, password) => {
     return user;
 }
 
-export { createUser, authenticateUser, findAllUsers, assignUserToProject, removeUserFromProject, getProjectByUserId, findUserByEmail };
+export { createUser, authenticateUser, findAllUsers, assignUserToProject, removeUserFromProject, getProjectByUserId, findUserByEmail, isUserAssignedToProject };

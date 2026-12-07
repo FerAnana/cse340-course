@@ -27,6 +27,7 @@ router.post('/new-project', requireRole('admin'),projectValidation, processNewPr
 router.get('/edit-project/:id', requireRole('admin'), editProjectForm);
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
 router.post('/project/:id/volunteer', requireLogin, assignUserToProjectController);
+router.post('/project/:id/unvolunteer', requireLogin, removeUserFromProjectController);
 
 // Category routes
 router.get('/categories', categoriesPage);

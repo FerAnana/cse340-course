@@ -28,6 +28,7 @@
 
                             <form action="/project/<%= project.project_id %>/unvolunteer" method="POST"
                                 class="inline-form">
+                                <input type="hidden" name="redirectTo" value="dashboard">
                                 <button type="submit" class="btn-remove">Leave Project</button>
                             </form>
                         </li>

@@ -2,7 +2,7 @@ import { getUpcomingProjects, getProjectDetails, createProject, updateProject } 
 import { getAllCategoriesOfAProject } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organization.js';
 import { body, validationResult } from 'express-validator';
-import { assignUserToProject, removeUserFromProject } from '../models/users.js';
+import { assignUserToProject, removeUserFromProject, isUserAssignedToProject } from '../models/users.js';
 
 const projectValidation = [
     body('organizationId')
@@ -49,9 +49,11 @@ const projectDetailsPage = async (req, res) => {
     const projectId = req.params.id;
     const projectDetails = await getProjectDetails(projectId);
     const categories = await getAllCategoriesOfAProject(projectId);
+    const user = req.session?.user || null;
+    const isVolunteered = user ? await isUserAssignedToProject(req.session.user.user_id, projectId) : false;
 
     const title = 'Project Details';
-    res.render('project', { title, projectDetails, categories });
+    res.render('project', { title, user, projectDetails, categories, isVolunteered });
 }
 
 const assignUserToProjectController = async (req, res) => {
@@ -74,12 +76,12 @@ const assignUserToProjectController = async (req, res) => {
 const removeUserFromProjectController = async (req, res) => {
     const projectId = req.params.id;
     const userId = req.session.user.user_id;
-
+    const redirectUrl = req.body.redirectTo === 'project' ? `/project/${projectId}` : '/dashboard';
     try {
         const result = await removeUserFromProject(userId, projectId);
         if (result) {
             req.flash('success', 'You have been removed from the project successfully.');
-            return res.redirect('/dashboard');
+            return res.redirect(redirectUrl);
         }
     } catch (error) {
         console.error('Error removing user from project:', error);
